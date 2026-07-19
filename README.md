@@ -14,20 +14,24 @@
 ## 📖 Project Overview
 **PulseArena AI** is a production-grade, highly optimized simulation and command center dashboard designed for managing mega-events (stadiums, festivals, arenas). It leverages a multi-agent artificial intelligence system to dynamically monitor crowd density, predict bottlenecks, route security teams, and autonomously manage emergencies in real time.
 
+## ✨ Highlights
+- **Multi-Agent AI**: Decentralized swarm of specialized agents (Crowd, Navigation, Emergency, Volunteer).
+- **Digital Twin**: Live 2D visualization of stadium zones, heatmaps, and dynamic crowd densities.
+- **Event-Driven Architecture**: High-performance, decoupled EventBus for inter-agent communication.
+- **Real-Time Simulation**: 60 FPS deterministic GameLoop with seeded PRNG scenarios.
+- **Explainable AI**: Transparent reasoning pipelines detailing execution times and confidence scores.
+- **AI Decision Engine**: Generates actionable, context-aware recommendations.
+- **Responsive Dashboard**: Premium glassmorphism UI built with modern React.
+- **Accessibility**: Full ARIA support, keyboard navigation, and WCAG contrast compliance.
+- **Production Ready UI**: Graceful fallbacks for missing data (No `NaN` or empty states).
+
 ## 🚨 Problem Statement
 Managing a venue with 80,000+ attendees is chaotic and dangerously unpredictable. Traditional stadium management relies on reactive human monitoring of CCTV feeds and static security deployments. When a crisis occurs (e.g., a fire or a crowd crush), the latency of human decision-making can result in catastrophic outcomes.
 
-## 💡 Solution
-PulseArena AI replaces static monitoring with an autonomous, decentralized AI ecosystem. A network of specialized AI agents continuously analyzes real-time sensor data, anticipates crowd surges using predictive algorithms, and proactively issues actionable directives to staff, preventing crises before they happen.
+## 💡 Why PulseArena AI
+Stadium management is inherently difficult due to the massive scale and chaotic nature of human crowds. Current systems are fundamentally reactive—operators only respond *after* an incident is reported via radio or spotted on a camera grid. This delay costs precious minutes during emergencies. 
 
-## ✨ Features
-- **Real-Time Digital Twin**: Live visualization of stadium zones, heatmaps, and dynamic crowd densities.
-- **Autonomous Decision Engine**: Generates contextual, confidence-scored recommendations with projected business impact.
-- **Transparent Reasoning Pipeline**: Visually exposes the logic chains and execution times of the AI, proving how decisions were made.
-- **Deterministic Simulation Engine**: A 60 FPS physics-synced event loop driving hyper-realistic emergency scenarios (Fire, Medical, Crowd Panic, Weather).
-- **Graceful Fallbacks**: Exceptionally robust UI that defaults safely when data feeds drop (No `NaN` or Ghost elements).
-
----
+PulseArena AI flips this paradigm to be proactive. By using continuous sensor simulation and AI forecasting, the system identifies the *precursors* to a crisis (e.g., a 15% unexpected spike in corridor density). AI improves safety by processing thousands of data points instantly, eliminating human cognitive overload, and deploying staff exactly where they are needed before a situation escalates.
 
 ## 🧠 AI Architecture
 The system utilizes a **Decentralized Multi-Agent Topology**. Agents operate independently, listening to global events via a low-latency Event Bus, processing state, and submitting recommendations to the core Decision Engine.
@@ -84,11 +88,12 @@ graph TD
 ---
 
 ## 🧮 Algorithms Used
-PulseArena AI leverages advanced, highly optimized algorithms to maintain 60 FPS performance despite complex background calculations:
-1. **A* (A-Star) Pathfinding**: Powered by an Indexed Min-Heap for $O(\log n)$ extraction, used by the Navigation AI to route around dynamic hazards.
-2. **Largest Triangle Three Buckets (LTTB)**: Downsamples high-frequency time-series data for rendering highly performant historical charts.
-3. **Spatial Hashing**: Optimizes 2D proximity lookups (finding nearest volunteers or exits) from $O(n^2)$ to $O(1)$.
-4. **Ring Buffers & Object Pools**: Reuses memory for the EventBus queues and UI particles, entirely eliminating V8 Garbage Collection stutters.
+PulseArena AI leverages tailored data structures and algorithms to maintain high performance during complex background calculations:
+
+1. **A* (A-Star) Pathfinding**: Powered by a custom Priority Queue using an Indexed Min-Heap, providing $O(\log n)$ extraction and $O(1)$ priority updates, used by the Navigation AI to route around dynamic hazards.
+2. **Largest Triangle Three Buckets (LTTB)**: Downsamples high-frequency time-series data, preserving visual characteristics of historical charts while drastically reducing rendering overhead.
+3. **Spatial Hashing**: Optimizes 2D proximity lookups (finding nearest volunteers or exits), improving average-case search complexity from $O(n^2)$ to $O(1)$ in sparsely populated grids.
+4. **Ring Buffers & Object Pools**: Manages memory for the EventBus queues, reducing garbage collection pressure during high-frequency message broadcasting.
 
 ## 🛠️ Tech Stack
 - **Core**: React 19, Vite
@@ -121,34 +126,52 @@ pulsearena-ai/
 ---
 
 ## ⚡ Performance Optimizations
-- **Fixed-Timestep Game Loop**: Built entirely on `requestAnimationFrame` with a fixed-step accumulator, ensuring deterministic physics and AI execution independent of display refresh rates.
-- **Surgical React Rendering**: `React.memo` and atomic Zustand selectors ensure that components like the `DecisionPanel` only re-render when their specific subset of data changes.
-- **JIT-Friendly Overloads**: Removed dynamic monkey-patching in the A* engine to preserve V8 hidden classes, restoring maximum execution speed.
+- **Fixed-Timestep Game Loop**: Built on `requestAnimationFrame` with an accumulator, decoupling the simulation tick rate from the display refresh rate to ensure stable physics.
+- **Selective Zustand Subscriptions**: Components select only the specific atomic state fields they require (e.g., `state => state.density`), preventing unnecessary cascading re-renders.
+- **Lazy Rendering**: Route-level code splitting using `React.lazy` and `<Suspense>` ensures minimal initial bundle size.
+- **React.memo**: Applied to heavy UI components like `MetricCard` and `DecisionPanel` to bypass reconciliation when props remain unchanged.
+- **Efficient Event Dispatch**: The central `EventBus` avoids deep object cloning where possible, maintaining a strict pub/sub payload contract.
 
 ## ♿ Accessibility Features
-- **Semantic ARIA Landmarks**: Utilizing `role="region"`, `role="log"`, and `role="status"` to properly structure the complex dashboard.
-- **Live Screen Reader Announcements**: The `ReasoningPipeline` uses `aria-live="polite"` to dynamically read out AI execution steps as they process.
-- **Keyboard Navigation**: Implemented standardized, high-contrast `:focus-visible` rings across all interactive elements (`tabIndex={0}`).
-- **WCAG Contrast Compliance**: Upgraded muted slate text colors to guarantee a minimum 4.5:1 contrast ratio against the dark background.
+- **Semantic HTML & ARIA Landmarks**: Utilizes `<header>`, `<main>`, `<nav>`, alongside `role="region"`, `role="log"`, and `role="status"` to properly structure the complex dashboard.
+- **Live Screen Reader Announcements**: The Reasoning Pipeline uses `aria-live="polite"` to dynamically announce AI execution steps without interrupting the user.
+- **Keyboard Navigation**: Implemented standardized, high-contrast `:focus-visible` rings across all interactive elements and buttons.
+- **WCAG Contrast Compliance**: Upgraded muted text colors to guarantee readability against dark backgrounds.
+- **Graceful Fallbacks**: The UI safely handles missing or initial data (defaults to "Status nominal") rather than displaying broken variables or blank cards.
 
 ## 🔒 Security Considerations
-- **No Unused Supply Chain**: Pruned dead dependencies (`leaflet`, `echarts-for-react`) to minimize exposure to CVE vulnerabilities.
+- **No Unused Supply Chain**: Pruned dead dependencies to minimize exposure to CVE vulnerabilities.
 - **Strict Linting**: Configured with `oxlint` to guarantee predictable variable scoping and execution.
 
 ---
 
 ## 🚀 Demo Workflow
+
+<!-- TODO: Add a high-quality GIF demonstrating the full workflow below -->
+<!-- [Demo GIF Placeholder] -->
+
 1. Navigate to the **Home Dashboard**.
-2. Click the **"Trigger Emergency"** button (e.g., Fire or Crowd Panic).
-3. Observe the **Event Timeline** log the initial trigger.
-4. Watch the **AI Reasoning Pipeline** on the right visualize the Swarm Agents actively processing the crisis.
-5. Review the **Decision Engine Panel** as it outputs a final confidence-scored recommendation.
+2. Click the **"Simulate Scenario"** dropdown in the top navigation bar.
+3. Select an emergency (e.g., Fire, Medical Emergency, Crowd Panic).
+4. Observe the **Event Timeline** log the initial trigger.
+5. Watch the **AI Reasoning Pipeline** visualize the Swarm Agents actively processing the crisis in real time.
+6. Review the **Decision Engine Panel** as it outputs a final confidence-scored recommendation and business impact analysis.
 
 ## 📸 Screenshots
-*(Add screenshots here)*
-- `![Dashboard View](./screenshots/dashboard.png)`
-- `![AI Reasoning Pipeline](./screenshots/pipeline.png)`
-- `![Digital Twin Mapping](./screenshots/twin.png)`
+
+<!-- TODO: Replace these placeholders with actual screenshots once captured -->
+
+### Dashboard Overview
+<!-- ![Dashboard View](./screenshots/dashboard.png) -->
+
+### Digital Twin Visualization
+<!-- ![Digital Twin Mapping](./screenshots/twin.png) -->
+
+### AI Reasoning Pipeline
+<!-- ![AI Reasoning Pipeline](./screenshots/pipeline.png) -->
+
+### System Architecture
+<!-- ![System Architecture](./screenshots/architecture.png) -->
 
 ---
 
@@ -179,7 +202,7 @@ npm run lint
 ```
 
 ## 🔮 Future Improvements
-- **Web Workers**: Offload A* Pathfinding to a dedicated Web Worker thread for zero main-thread blocking.
+- **Web Workers**: Offload A* Pathfinding to a dedicated Web Worker thread for zero main-thread blocking during complex route generation.
 - **Backend Integration**: Replace the deterministic `SimulationEngine` with live WebSockets connected to physical stadium IoT sensors.
 - **3D Digital Twin**: Upgrade the 2D SVG stadium map to a fully navigable WebGL/Three.js 3D environment.
 
