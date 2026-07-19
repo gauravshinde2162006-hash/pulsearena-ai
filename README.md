@@ -29,7 +29,8 @@
 
 ## 🎥 Demo
 
-![PulseArena AI Demo](./screenshots/demo.gif)
+<!-- Demo GIF will be added before submission -->
+<!-- ![PulseArena AI Demo](./screenshots/demo.gif) -->
 
 1. Navigate to the **Home Dashboard**.
 2. Click the **"Simulate Scenario"** dropdown in the top navigation bar.
@@ -40,15 +41,12 @@
 
 ## 📸 Screenshots
 
-![Dashboard](./screenshots/dashboard.png)
-
-![Digital Twin](./screenshots/digital-twin.png)
-
-![Reasoning Pipeline](./screenshots/reasoning-pipeline.png)
-
-![Decision Engine](./screenshots/decision-engine.png)
-
-![Emergency Simulation](./screenshots/emergency.png)
+<!-- Screenshots will be added before submission -->
+<!-- ![Dashboard](./screenshots/dashboard.png) -->
+<!-- ![Digital Twin](./screenshots/digital-twin.png) -->
+<!-- ![Reasoning Pipeline](./screenshots/reasoning-pipeline.png) -->
+<!-- ![Decision Engine](./screenshots/decision-engine.png) -->
+<!-- ![Emergency Simulation](./screenshots/emergency.png) -->
 
 ---
 
