@@ -25,6 +25,33 @@
 - **Accessibility**: Full ARIA support, keyboard navigation, and WCAG contrast compliance.
 - **Production Ready UI**: Graceful fallbacks for missing data (No `NaN` or empty states).
 
+---
+
+## 🎥 Demo
+
+![PulseArena AI Demo](./screenshots/demo.gif)
+
+1. Navigate to the **Home Dashboard**.
+2. Click the **"Simulate Scenario"** dropdown in the top navigation bar.
+3. Select an emergency (e.g., Fire, Medical Emergency, Crowd Panic).
+4. Observe the **Event Timeline** log the initial trigger.
+5. Watch the **AI Reasoning Pipeline** visualize the Swarm Agents actively processing the crisis in real time.
+6. Review the **Decision Engine Panel** as it outputs a final confidence-scored recommendation and business impact analysis.
+
+## 📸 Screenshots
+
+![Dashboard](./screenshots/dashboard.png)
+
+![Digital Twin](./screenshots/digital-twin.png)
+
+![Reasoning Pipeline](./screenshots/reasoning-pipeline.png)
+
+![Decision Engine](./screenshots/decision-engine.png)
+
+![Emergency Simulation](./screenshots/emergency.png)
+
+---
+
 ## 🚨 Problem Statement
 Managing a venue with 80,000+ attendees is chaotic and dangerously unpredictable. Traditional stadium management relies on reactive human monitoring of CCTV feeds and static security deployments. When a crisis occurs (e.g., a fire or a crowd crush), the latency of human decision-making can result in catastrophic outcomes.
 
@@ -142,36 +169,6 @@ pulsearena-ai/
 ## 🔒 Security Considerations
 - **No Unused Supply Chain**: Pruned dead dependencies to minimize exposure to CVE vulnerabilities.
 - **Strict Linting**: Configured with `oxlint` to guarantee predictable variable scoping and execution.
-
----
-
-## 🚀 Demo Workflow
-
-<!-- TODO: Add a high-quality GIF demonstrating the full workflow below -->
-<!-- [Demo GIF Placeholder] -->
-
-1. Navigate to the **Home Dashboard**.
-2. Click the **"Simulate Scenario"** dropdown in the top navigation bar.
-3. Select an emergency (e.g., Fire, Medical Emergency, Crowd Panic).
-4. Observe the **Event Timeline** log the initial trigger.
-5. Watch the **AI Reasoning Pipeline** visualize the Swarm Agents actively processing the crisis in real time.
-6. Review the **Decision Engine Panel** as it outputs a final confidence-scored recommendation and business impact analysis.
-
-## 📸 Screenshots
-
-<!-- TODO: Replace these placeholders with actual screenshots once captured -->
-
-### Dashboard Overview
-<!-- ![Dashboard View](./screenshots/dashboard.png) -->
-
-### Digital Twin Visualization
-<!-- ![Digital Twin Mapping](./screenshots/twin.png) -->
-
-### AI Reasoning Pipeline
-<!-- ![AI Reasoning Pipeline](./screenshots/pipeline.png) -->
-
-### System Architecture
-<!-- ![System Architecture](./screenshots/architecture.png) -->
 
 ---
 
