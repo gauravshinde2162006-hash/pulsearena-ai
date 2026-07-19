@@ -42,11 +42,11 @@
 ## 📸 Screenshots
 
 <!-- Screenshots will be added before submission -->
-<!-- ![Dashboard](./screenshots/dashboard.png) -->
-<!-- ![Digital Twin](./screenshots/digital-twin.png) -->
-<!-- ![Reasoning Pipeline](./screenshots/reasoning-pipeline.png) -->
-<!-- ![Decision Engine](./screenshots/decision-engine.png) -->
-<!-- ![Emergency Simulation](./screenshots/emergency.png) -->
+![Dashboard](./screenshots/dashboard.png)
+![Digital Twin](./screenshots/digital-twin.png)
+![Reasoning Pipeline](./screenshots/reasoning-pipeline.png)
+![Decision Engine](./screenshots/decision-engine.png)
+![Emergency Simulation](./screenshots/emergency.png)
 
 ---
 

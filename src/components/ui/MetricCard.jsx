@@ -9,7 +9,7 @@ export const MetricCard = React.memo(function MetricCard({
   title,
   value,
   numericValue,
-  formatter,
+  formatter = (v) => String(v),
   subtitle,
   trend = 'none', // 'up' | 'down' | 'none'
   trendValue,
