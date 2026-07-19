@@ -156,7 +156,7 @@ pulsearena-ai/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/pulsearena-ai.git
+   git clone https://github.com/gauravshinde2162006-hash/pulsearena-ai.git
    cd pulsearena-ai
    ```
 2. Install dependencies:
