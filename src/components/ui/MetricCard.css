@@ -1,0 +1,96 @@
+.metric-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.metric-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.metric-icon-wrapper {
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.metric-value {
+  font-size: 2rem;
+  line-height: 1;
+  color: white;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.metric-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.metric-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.trend-up {
+  color: var(--color-danger);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.trend-down {
+  color: var(--color-success);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.metric-subtitle {
+  color: var(--text-tertiary);
+}
+
+/* Color variations */
+.color-primary .metric-icon { color: var(--color-primary); }
+.color-success .metric-icon { color: var(--color-success); }
+.color-warning .metric-icon { color: var(--color-warning); }
+.color-danger .metric-icon { color: var(--color-danger); }
+.color-info .metric-icon { color: var(--color-info); }
+
+/* Shimmer Effect */
+.card-shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: shimmer 8s infinite linear;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  10% { left: 200%; }
+  100% { left: 200%; }
+}

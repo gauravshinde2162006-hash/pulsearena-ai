@@ -1,0 +1,140 @@
+.dt-container {
+  height: calc(100vh - 100px);
+  display: flex;
+  flex-direction: column;
+}
+
+.dt-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-5);
+  flex: 1;
+  min-height: 0;
+}
+
+.dt-toolbar {
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin: 0;
+  letter-spacing: var(--tracking-wide);
+}
+
+.layer-options, .camera-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.layer-btn {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.layer-btn:hover { background: rgba(255,255,255,0.05); }
+.layer-btn.active {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}
+
+.dt-divider {
+  height: 1px;
+  background: var(--color-border-subtle);
+  margin: var(--space-2) 0;
+}
+
+.camera-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.green { background: var(--color-success); box-shadow: 0 0 8px var(--color-success); }
+.status-dot.red { background: var(--color-danger); box-shadow: 0 0 8px var(--color-danger); }
+
+.dt-main-view {
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dt-map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.dt-map-no-bg {
+  background: transparent !important;
+  border: none !important;
+}
+
+.dt-map-no-bg .stadium-map-header {
+  display: none;
+}
+
+.dt-overlay {
+  position: absolute;
+  padding: var(--space-2) var(--space-3);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.top-left { top: 20px; left: 20px; }
+.bottom-right { bottom: 20px; right: 20px; }
+
+.dt-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .dt-layout {
+    grid-template-columns: 1fr;
+  }
+}

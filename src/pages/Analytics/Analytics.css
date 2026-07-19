@@ -1,0 +1,22 @@
+.analytics-grid-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-5);
+}
+
+.analytics-grid-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .analytics-grid-main {
+    grid-template-columns: 1fr;
+  }
+}
